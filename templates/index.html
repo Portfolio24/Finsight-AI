@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinSight AI — Stock Intelligence</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>📈 FinSight AI</h1>
+        <p>AI-powered stock intelligence — NSE · BSE · NYSE · NASDAQ</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="search-bar">
+      <input id="ticker" type="text"
+        placeholder="Search any stock — RELIANCE, TCS, AAPL, TSLA, ^NSEI ..." />
+      <button onclick="loadStock()">Analyze</button>
+    </section>
+
+    <div id="error-box" class="error-box" style="display:none"></div>
+
+    <div id="stock-header" class="stock-header"></div>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" id="kpi-grid" style="display:none">
+      <div class="card"><span class="label">Price</span>
+        <span id="kpi-price" class="value">—</span></div>
+      <div class="card"><span class="label">Market Cap</span>
+        <span id="kpi-mcap" class="value">—</span></div>
+      <div class="card"><span class="label">60d Change</span>
+        <span id="kpi-chg" class="value">—</span></div>
+      <div class="card"><span class="label">RSI (14d)</span>
+        <span id="kpi-rsi" class="value">—</span></div>
+      <div class="card"><span class="label">Trend</span>
+        <span id="kpi-trend" class="value">—</span></div>
+      <div class="card"><span class="label">Volatility</span>
+        <span id="kpi-vol" class="value">—</span></div>
+      <div class="card"><span class="label">MA 20</span>
+        <span id="kpi-ma20" class="value">—</span></div>
+      <div class="card"><span class="label">MA 50</span>
+        <span id="kpi-ma50" class="value">—</span></div>
+    </section>
+
+    <!-- Chart -->
+    <section class="chart-section" id="chart-section" style="display:none">
+      <h2 id="chart-title"></h2>
+      <canvas id="priceChart"></canvas>
+    </section>
+
+    <!-- AI + News -->
+    <div class="bottom-grid" id="bottom-grid" style="display:none">
+      <section class="ai-panel">
+        <h2>🤖 AI Analysis</h2>
+        <div id="ai-output"><em>Click "Analyze" on any stock first.</em></div>
+        <button id="ai-btn" onclick="getAIAnalysis()">Get AI Analysis</button>
+      </section>
+      <section class="news-panel">
+        <h2>📰 Latest News</h2>
+        <div id="news-output"></div>
+      </section>
+    </div>
+
+    <!-- History -->
+    <section class="history-section">
+      <h2>🔍 Recently Searched</h2>
+      <div id="history-output"></div>
+    </section>
+
+    <!-- Quick picks -->
+    <section class="history-section">
+      <h2>⚡ Quick Pick</h2>
+      <div>
+        <strong style="font-size:.8rem;color:#64748b">🇮🇳 India — </strong>
+        <span class="history-tag" onclick="quickSearch('RELIANCE')">RELIANCE</span>
+        <span class="history-tag" onclick="quickSearch('TCS')">TCS</span>
+        <span class="history-tag" onclick="quickSearch('INFY')">INFY</span>
+        <span class="history-tag" onclick="quickSearch('HDFCBANK')">HDFCBANK</span>
+        <span class="history-tag" onclick="quickSearch('SBIN')">SBIN</span>
+        <span class="history-tag" onclick="quickSearch('^NSEI')">Nifty 50</span>
+        <strong style="font-size:.8rem;color:#64748b;margin-left:12px">🌍 Global — </strong>
+        <span class="history-tag" onclick="quickSearch('AAPL')">AAPL</span>
+        <span class="history-tag" onclick="quickSearch('TSLA')">TSLA</span>
+        <span class="history-tag" onclick="quickSearch('GOOGL')">GOOGL</span>
+        <span class="history-tag" onclick="quickSearch('NVDA')">NVDA</span>
+        <span class="history-tag" onclick="quickSearch('MSFT')">MSFT</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/app.js"></script>
+  <script>
+    function quickSearch(sym) {
+      document.getElementById("ticker").value = sym;
+      loadStock();
+    }
+  </script>
+</body>
+</html>
