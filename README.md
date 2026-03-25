@@ -159,7 +159,7 @@ GET  /api/search-suggest/<q> → Indian stock autocomplete
 
 ---
 
-## 🔮 Roadmap
+## Roadmap
 
 - [ ] Candlestick charts (OHLCV)
 - [ ] Portfolio tracker with P&L
@@ -176,7 +176,7 @@ MIT License — free to use, modify, and distribute.
 
 ---
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 - [yfinance](https://github.com/ranaroussi/yfinance) — Yahoo Finance data
 - [Groq](https://groq.com) — Ultra-fast LLaMA 3 inference
