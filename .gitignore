@@ -1,7 +1,10 @@
 .env
 __pycache__/
 *.pyc
+*.pyo
 finsight.db
 *.db
 .DS_Store
 venv/
+env/
+*.egg-info/
