@@ -108,7 +108,6 @@ NEWS_API_KEY=your_newsapi_key_here
 python app.py
 ```
 
-Open **http://127.0.0.1:5000** 🎉
 
 ---
 
